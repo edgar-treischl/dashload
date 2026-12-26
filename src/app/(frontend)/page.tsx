@@ -1,18 +1,10 @@
-import { headers as getHeaders } from 'next/headers.js'
 import Image from 'next/image'
-import { getPayload } from 'payload'
-import React from 'react'
+import Link from 'next/link'
 import { fileURLToPath } from 'url'
 
-import config from '@/payload.config'
 import './styles.css'
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
-
   const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
 
   return (
@@ -27,32 +19,29 @@ export default async function HomePage() {
             width={65}
           />
         </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
+        <h1>Backlog Manager</h1>
         <div className="links">
+          <Link href="/tasks" className="btn btn-primary">
+            📋 View Tasks
+          </Link>
           <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
+            href="/admin"
+            className="btn btn-secondary"
           >
-            Go to admin panel
+            ⚙️ Admin Panel
           </a>
           <a
-            className="docs"
+            className="btn btn-tertiary"
             href="https://payloadcms.com/docs"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Documentation
+            📖 Documentation
           </a>
         </div>
       </div>
       <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
+        <p>Manage tasks in the admin panel or view them here</p>
       </div>
     </div>
   )
