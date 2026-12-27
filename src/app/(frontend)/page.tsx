@@ -21,6 +21,9 @@ export default async function HomePage() {
         </picture>
         <h1>Backlog Manager</h1>
         <div className="links">
+          <Link href="/kanban" className="btn btn-primary">
+            📊 Kanban Board
+          </Link>
           <Link href="/tasks" className="btn btn-primary">
             📋 View Tasks
           </Link>
