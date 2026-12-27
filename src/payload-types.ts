@@ -125,6 +125,34 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  profile: {
+    firstName: string;
+    lastName: string;
+    avatar?: (number | null) | Media;
+  };
+  /**
+   * Role-based access control permissions
+   */
+  role: 'admin' | 'editor' | 'user';
+  /**
+   * Account activation status
+   */
+  status: 'active' | 'inactive';
+  preferences?: {
+    locale?: ('en' | 'de' | 'fr' | 'es') | null;
+    timezone?:
+      | (
+          | 'UTC'
+          | 'Europe/Berlin'
+          | 'Europe/Paris'
+          | 'Europe/London'
+          | 'America/New_York'
+          | 'America/Los_Angeles'
+          | 'Asia/Tokyo'
+          | 'Asia/Singapore'
+        )
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -261,6 +289,21 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  profile?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        avatar?: T;
+      };
+  role?: T;
+  status?: T;
+  preferences?:
+    | T
+    | {
+        locale?: T;
+        timezone?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   email?: T;
