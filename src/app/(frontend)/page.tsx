@@ -19,19 +19,19 @@ export default async function HomePage() {
             width={65}
           />
         </picture>
-        <h1>Backlog Manager</h1>
+        <h1>QA 1 Backlog Manager</h1>
         <div className="links">
           <Link href="/kanban" className="btn btn-primary">
-            📊 Kanban Board
+            Kanban Board
           </Link>
           <Link href="/tasks" className="btn btn-primary">
-            📋 View Tasks
+            View Tasks
           </Link>
           <a
             href="/admin"
             className="btn btn-secondary"
           >
-            ⚙️ Admin Panel
+            Admin Panel
           </a>
           <a
             className="btn btn-tertiary"
@@ -39,7 +39,7 @@ export default async function HomePage() {
             rel="noopener noreferrer"
             target="_blank"
           >
-            📖 Documentation
+            📖 Payload Docs
           </a>
         </div>
       </div>
