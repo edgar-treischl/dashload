@@ -32,6 +32,19 @@ export function AttachmentIcon() {
   )
 }
 
+export function EditIcon() {
+  return (
+    <svg className='kanban-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'>
+      <path
+        d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'
+        strokeWidth={1.5}
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  )
+}
+
 export function PlusIcon() {
   return (
     <svg className='kanban-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'>

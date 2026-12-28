@@ -4,6 +4,7 @@ import { DndContext, DragOverlay, closestCorners } from '@dnd-kit/core'
 import './kanban.css'
 import { DEFAULT_COLUMNS } from './data'
 import { TaskCard } from './TaskCard'
+import { TaskDrawer } from './TaskDrawer'
 import { KanbanColumn } from './KanbanColumn'
 import { useKanbanDnd } from './useKanbanDnd'
 
@@ -16,6 +17,10 @@ export function KanbanBoard() {
     handleDragOver,
     handleDragEnd,
     handleDragCancel,
+    selectedTask,
+    selectTask,
+    closeTaskDrawer,
+    updateTask,
   } = useKanbanDnd(DEFAULT_COLUMNS)
 
   const totalTasks = columns.reduce((sum, col) => sum + col.tasks.length, 0)
@@ -51,7 +56,7 @@ export function KanbanBoard() {
         >
           <div className='kanban-columns'>
             {columns.map((column) => (
-              <KanbanColumn key={column.id} column={column} />
+              <KanbanColumn key={column.id} column={column} onSelectTask={selectTask} />
             ))}
           </div>
           <DragOverlay>
@@ -59,6 +64,8 @@ export function KanbanBoard() {
           </DragOverlay>
         </DndContext>
       </div>
+
+      <TaskDrawer task={selectedTask} onClose={closeTaskDrawer} onSave={updateTask} />
     </div>
   )
 }

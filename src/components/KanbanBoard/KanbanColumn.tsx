@@ -6,7 +6,13 @@ import type { Column } from './types'
 import { TaskCard } from './TaskCard'
 import { PlusIcon } from './icons'
 
-export function KanbanColumn({ column }: { column: Column }) {
+export function KanbanColumn({
+  column,
+  onSelectTask,
+}: {
+  column: Column
+  onSelectTask: (taskId: string) => void
+}) {
   const { setNodeRef } = useSortable({
     id: column.id,
     data: { type: 'Column' },
@@ -56,7 +62,7 @@ export function KanbanColumn({ column }: { column: Column }) {
           >
             <div className='kanban-task-list'>
               {column.tasks.map((task) => (
-                <TaskCard key={task.id} task={task} />
+                <TaskCard key={task.id} task={task} onSelect={onSelectTask} />
               ))}
             </div>
           </SortableContext>

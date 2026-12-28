@@ -17,6 +17,7 @@ import { locateTask } from './utils'
 export function useKanbanDnd(initialColumns: Column[]) {
   const [columns, setColumns] = useState<Column[]>(initialColumns)
   const [activeTask, setActiveTask] = useState<Task | null>(null)
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null)
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -105,6 +106,30 @@ export function useKanbanDnd(initialColumns: Column[]) {
     setActiveTask(null)
   }
 
+  const selectedTask = selectedTaskId ? tasksById.get(selectedTaskId) ?? null : null
+
+  const selectTask = (taskId: string) => {
+    setSelectedTaskId(taskId)
+  }
+
+  const closeTaskDrawer = () => {
+    setSelectedTaskId(null)
+  }
+
+  /** Applies a partial update to a task, wherever it currently lives. */
+  const updateTask = (taskId: string, updates: Partial<Task>) => {
+    setColumns((prevColumns) => {
+      const located = locateTask(prevColumns, taskId)
+      if (!located) return prevColumns
+      const { colIndex, taskIndex } = located
+      const updatedTasks = [...prevColumns[colIndex].tasks]
+      updatedTasks[taskIndex] = { ...updatedTasks[taskIndex], ...updates }
+      return prevColumns.map((col, i) =>
+        i === colIndex ? { ...col, tasks: updatedTasks } : col
+      )
+    })
+  }
+
   return {
     columns,
     activeTask,
@@ -113,5 +138,9 @@ export function useKanbanDnd(initialColumns: Column[]) {
     handleDragOver,
     handleDragEnd,
     handleDragCancel,
+    selectedTask,
+    selectTask,
+    closeTaskDrawer,
+    updateTask,
   }
 }

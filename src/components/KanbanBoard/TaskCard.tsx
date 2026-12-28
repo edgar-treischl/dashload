@@ -5,9 +5,17 @@ import { CSS } from '@dnd-kit/utilities'
 import type { Task } from './types'
 import { PRIORITY_CONFIG } from './data'
 import { formatDueDate, getInitials } from './utils'
-import { AttachmentIcon, CalendarIcon, CommentIcon } from './icons'
+import { AttachmentIcon, CalendarIcon, CommentIcon, EditIcon } from './icons'
 
-export function TaskCard({ task, isOverlay = false }: { task: Task; isOverlay?: boolean }) {
+export function TaskCard({
+  task,
+  isOverlay = false,
+  onSelect,
+}: {
+  task: Task
+  isOverlay?: boolean
+  onSelect?: (taskId: string) => void
+}) {
   const {
     attributes,
     listeners,
@@ -42,7 +50,25 @@ export function TaskCard({ task, isOverlay = false }: { task: Task; isOverlay?: 
           />
           {PRIORITY_CONFIG[task.priority].label}
         </span>
-        <span className='kanban-task-id'>{task.id.split('-')[1]}</span>
+        <div className='kanban-task-header-right'>
+          <span className='kanban-task-id'>{task.id.split('-')[1]}</span>
+          {!isOverlay && onSelect && (
+            <button
+              type='button'
+              className='kanban-edit-btn'
+              aria-label={`Edit ${task.title}`}
+              // Stop the pointer event from reaching the drag listeners on
+              // the card, otherwise clicking the icon starts a drag instead.
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelect(task.id)
+              }}
+            >
+              <EditIcon />
+            </button>
+          )}
+        </div>
       </div>
 
       <h3 className='kanban-task-title'>{task.title}</h3>
