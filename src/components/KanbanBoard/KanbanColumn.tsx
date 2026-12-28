@@ -23,7 +23,12 @@ export function KanbanColumn({ column }: { column: Column }) {
           <span className='kanban-column-dot' style={{ backgroundColor: column.color }} />
           <span>{column.title}</span>
         </div>
-        <div className='kanban-column-count'>{tasks.length}</div>
+        <div className='kanban-column-header-right'>
+          <div className='kanban-column-count'>{tasks.length}</div>
+          <button className='kanban-add-btn' aria-label={`Add task to ${column.title}`}>
+            <PlusIcon />
+          </button>
+        </div>
       </div>
 
       <div className='kanban-tasks'>
@@ -57,11 +62,6 @@ export function KanbanColumn({ column }: { column: Column }) {
           </SortableContext>
         )}
       </div>
-
-      <button className='kanban-add-btn'>
-        <PlusIcon />
-        Add task
-      </button>
     </div>
   )
 }

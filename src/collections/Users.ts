@@ -7,7 +7,11 @@ export const Users: CollectionConfig = {
     defaultColumns: ['email', 'firstName', 'lastName', 'role', 'status', 'createdAt'],
     defaultSort: '-createdAt',
   },
-  auth: true,
+  auth: {
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000, // 15 minutes
+    verify: false, // Disable email verification for now
+  },
   fields: [
     {
       name: 'profile',
